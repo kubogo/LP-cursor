@@ -67,7 +67,7 @@ export default function Header() {
           {/* CTAボタン */}
           <button
             onClick={scrollToContact}
-            className="group relative inline-flex items-center gap-2 px-5 py-2.5 md:px-6 md:py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white text-sm md:text-base font-semibold rounded-full shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-105 transition-all duration-300"
+            className="group relative inline-flex items-center gap-2 px-5 py-2.5 md:px-6 md:py-3 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-sm md:text-base font-bold rounded-full shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:scale-105 transition-all duration-300"
           >
             <span>無料相談を予約</span>
             <svg 

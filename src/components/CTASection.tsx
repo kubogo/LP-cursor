@@ -69,7 +69,7 @@ export default function CTASection() {
           </div>
 
           {/* 見出し */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
             まずは無料で、
             <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-amber-300">
@@ -81,32 +81,42 @@ export default function CTASection() {
           </h2>
 
           {/* サブテキスト */}
-          <p className="text-lg md:text-xl text-blue-100 mb-10 leading-relaxed">
+          <p className="text-lg md:text-xl text-white/90 mb-10 leading-relaxed font-medium">
             60分の相談で、モヤモヤがクリアになります。
             <br className="hidden sm:block" />
             一人で悩む時間を、一歩進む時間に変えましょう。
           </p>
 
           {/* CTAボタン */}
-          <div className="mb-8">
+          <div className="mb-4">
             <button
               onClick={scrollToContact}
-              className="group relative inline-flex items-center justify-center gap-3 px-10 py-5 bg-white text-blue-600 font-bold text-lg rounded-2xl shadow-2xl hover:shadow-white/25 hover:scale-[1.02] transition-all duration-300"
+              className="group relative inline-flex items-center justify-center gap-3 px-12 py-6 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-black text-xl rounded-2xl shadow-2xl shadow-orange-500/50 hover:shadow-orange-500/70 hover:scale-[1.03] transition-all duration-300 overflow-hidden"
             >
-              <span>無料相談を予約する</span>
+              {/* シマー効果 */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+              <span className="relative">今すぐ無料相談を予約</span>
               <svg 
-                className="w-5 h-5 group-hover:translate-x-1 transition-transform" 
+                className="w-6 h-6 group-hover:translate-x-1 transition-transform relative" 
                 fill="none" 
                 stroke="currentColor" 
                 viewBox="0 0 24 24"
               >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
-              
-              {/* ボタンのグロー効果 */}
-              <div className="absolute inset-0 rounded-2xl bg-white opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-300" />
             </button>
           </div>
+          {/* マイクロコピー */}
+          <p className="text-white/90 text-sm mb-8">
+            <span className="inline-flex items-center gap-1">
+              <svg className="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              <span className="font-medium">1分で完了</span>
+            </span>
+            <span className="mx-2">|</span>
+            <span>営業電話一切なし</span>
+          </p>
 
           {/* 補足情報 */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-white/80 text-sm">

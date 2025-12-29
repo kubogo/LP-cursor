@@ -11,44 +11,20 @@
 
 import { useState, FormEvent, useRef, useEffect } from "react";
 
-// フォームデータの型定義
+// フォームデータの型定義（簡略化：氏名・メールのみ必須）
 interface FormData {
   name: string;
   email: string;
-  business: string;
   consultation: string;
-  inquiryCount: string;
-  referralSource: string;
 }
 
 // 初期値
 const initialFormData: FormData = {
   name: "",
   email: "",
-  business: "",
   consultation: "",
-  inquiryCount: "",
-  referralSource: "",
 };
 
-// 月の問い合わせ数の選択肢
-const inquiryCountOptions = [
-  { value: "", label: "選択してください" },
-  { value: "0", label: "0件（これから始める）" },
-  { value: "1-5", label: "1〜5件" },
-  { value: "6-20", label: "6〜20件" },
-  { value: "21+", label: "21件以上" },
-];
-
-// どこで知ったかの選択肢
-const referralSourceOptions = [
-  { value: "", label: "選択してください" },
-  { value: "x", label: "X（Twitter）" },
-  { value: "instagram", label: "Instagram" },
-  { value: "referral", label: "紹介" },
-  { value: "search", label: "検索" },
-  { value: "other", label: "その他" },
-];
 
 export default function ContactForm() {
   const [formData, setFormData] = useState<FormData>(initialFormData);
@@ -170,17 +146,17 @@ export default function ContactForm() {
         <div className={`max-w-2xl mx-auto transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
           {/* 見出し */}
           <div className="text-center mb-10 md:mb-12">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 text-sm font-medium mb-4">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 text-orange-600 text-sm font-bold mb-4">
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
-              約3分で完了
+              たった1分で完了
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              無料相談の<span className="text-gradient">申込み</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900 mb-4">
+              無料相談の<span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-500">申込み</span>
             </h2>
-            <p className="text-gray-600">
-              以下のフォームに入力して、お申し込みください。
+            <p className="text-gray-700 font-medium">
+              まずはお名前とメールアドレスだけ。<br className="sm:hidden" />簡単にお申し込みいただけます。
             </p>
           </div>
 
@@ -191,10 +167,10 @@ export default function ContactForm() {
               <div>
                 <label
                   htmlFor="name"
-                  className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2"
+                  className="flex items-center gap-2 text-sm font-bold text-gray-800 mb-2"
                 >
                   <span>お名前</span>
-                  <span className="px-2 py-0.5 bg-red-100 text-red-600 text-xs font-bold rounded">必須</span>
+                  <span className="px-2 py-0.5 bg-orange-100 text-orange-600 text-xs font-bold rounded">必須</span>
                 </label>
                 <input
                   type="text"
@@ -203,7 +179,7 @@ export default function ContactForm() {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-5 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-900 placeholder-gray-400 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-300"
+                  className="w-full px-5 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-900 font-medium placeholder-gray-400 focus:bg-white focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 transition-all duration-300"
                   placeholder="山田 太郎"
                 />
               </div>
@@ -212,10 +188,10 @@ export default function ContactForm() {
               <div>
                 <label
                   htmlFor="email"
-                  className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2"
+                  className="flex items-center gap-2 text-sm font-bold text-gray-800 mb-2"
                 >
                   <span>メールアドレス</span>
-                  <span className="px-2 py-0.5 bg-red-100 text-red-600 text-xs font-bold rounded">必須</span>
+                  <span className="px-2 py-0.5 bg-orange-100 text-orange-600 text-xs font-bold rounded">必須</span>
                 </label>
                 <input
                   type="email"
@@ -224,142 +200,57 @@ export default function ContactForm() {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-5 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-900 placeholder-gray-400 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-300"
+                  className="w-full px-5 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-900 font-medium placeholder-gray-400 focus:bg-white focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 transition-all duration-300"
                   placeholder="example@email.com"
                 />
               </div>
 
-              {/* 事業内容（必須） */}
-              <div>
-                <label
-                  htmlFor="business"
-                  className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2"
-                >
-                  <span>事業内容</span>
-                  <span className="px-2 py-0.5 bg-red-100 text-red-600 text-xs font-bold rounded">必須</span>
-                </label>
-                <textarea
-                  id="business"
-                  name="business"
-                  required
-                  rows={3}
-                  value={formData.business}
-                  onChange={handleChange}
-                  className="w-full px-5 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-900 placeholder-gray-400 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-300 resize-none"
-                  placeholder="例：個人向けコンサルティング、Web制作、コーチングなど"
-                />
-              </div>
-
-              {/* 相談したいこと（必須） */}
+              {/* 相談したいこと（任意） */}
               <div>
                 <label
                   htmlFor="consultation"
-                  className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2"
+                  className="flex items-center gap-2 text-sm font-bold text-gray-800 mb-2"
                 >
                   <span>相談したいこと</span>
-                  <span className="px-2 py-0.5 bg-red-100 text-red-600 text-xs font-bold rounded">必須</span>
+                  <span className="px-2 py-0.5 bg-gray-100 text-gray-500 text-xs font-medium rounded">任意</span>
                 </label>
                 <textarea
                   id="consultation"
                   name="consultation"
-                  required
-                  rows={4}
+                  rows={3}
                   value={formData.consultation}
                   onChange={handleChange}
-                  className="w-full px-5 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-900 placeholder-gray-400 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-300 resize-none"
-                  placeholder="例：LPを作りたい、問い合わせ対応を効率化したい、AIを活用したいなど"
+                  className="w-full px-5 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-900 font-medium placeholder-gray-400 focus:bg-white focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 transition-all duration-300 resize-none"
+                  placeholder="例：LPを作りたい、問い合わせ対応を効率化したい、AIを活用したいなど（任意）"
                 />
               </div>
 
-              {/* 2カラム */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* 月の問い合わせ数（任意） */}
-                <div>
-                  <label
-                    htmlFor="inquiryCount"
-                    className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2"
-                  >
-                    <span>月の問い合わせ数</span>
-                    <span className="px-2 py-0.5 bg-gray-100 text-gray-500 text-xs font-medium rounded">任意</span>
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="inquiryCount"
-                      name="inquiryCount"
-                      value={formData.inquiryCount}
-                      onChange={handleChange}
-                      className="w-full px-5 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-900 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-300 appearance-none cursor-pointer"
-                    >
-                      {inquiryCountOptions.map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
-                    <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                      <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-
-                {/* どこで知ったか（任意） */}
-                <div>
-                  <label
-                    htmlFor="referralSource"
-                    className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2"
-                  >
-                    <span>どこで知りましたか？</span>
-                    <span className="px-2 py-0.5 bg-gray-100 text-gray-500 text-xs font-medium rounded">任意</span>
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="referralSource"
-                      name="referralSource"
-                      value={formData.referralSource}
-                      onChange={handleChange}
-                      className="w-full px-5 py-4 bg-gray-50 border-2 border-transparent rounded-xl text-gray-900 focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all duration-300 appearance-none cursor-pointer"
-                    >
-                      {referralSourceOptions.map((option) => (
-                        <option key={option.value} value={option.value}>
-                          {option.label}
-                        </option>
-                      ))}
-                    </select>
-                    <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                      <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
               {/* 注意事項 */}
-              <div className="p-4 bg-blue-50 rounded-xl border border-blue-100">
+              <div className="p-4 bg-orange-50 rounded-xl border border-orange-100">
                 <div className="flex items-start gap-3">
-                  <svg className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <svg className="w-5 h-5 text-orange-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                   </svg>
-                  <div className="text-sm text-blue-700">
-                    <p className="font-medium mb-1">お申し込み後の流れ</p>
-                    <p>24時間以内にメールで日程調整のご連絡をいたします。ご都合の良い日時をお選びください。</p>
+                  <div className="text-sm text-orange-800">
+                    <p className="font-bold mb-1">お申し込み後の流れ</p>
+                    <p>24時間以内にメールで日程調整のご連絡をいたします。営業電話は一切ありません。</p>
                   </div>
                 </div>
               </div>
 
               {/* 送信ボタン */}
-              <div className="pt-4">
+              <div className="pt-2">
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group w-full inline-flex items-center justify-center gap-3 px-8 py-5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-lg rounded-xl shadow-xl shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-[1.01] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                  className="group w-full inline-flex items-center justify-center gap-3 px-8 py-5 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-black text-xl rounded-xl shadow-2xl shadow-orange-500/40 hover:shadow-orange-500/60 hover:scale-[1.02] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 relative overflow-hidden"
                 >
+                  {/* シマー効果 */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                   {isSubmitting ? (
                     <>
                       <svg
-                        className="animate-spin h-5 w-5"
+                        className="animate-spin h-6 w-6"
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
                         viewBox="0 0 24 24"
@@ -378,22 +269,33 @@ export default function ContactForm() {
                           d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                         />
                       </svg>
-                      <span>送信中...</span>
+                      <span className="relative">送信中...</span>
                     </>
                   ) : (
                     <>
-                      <span>無料相談を申し込む</span>
+                      <span className="relative">今すぐ無料相談を申し込む</span>
                       <svg 
-                        className="w-5 h-5 group-hover:translate-x-1 transition-transform" 
+                        className="w-6 h-6 group-hover:translate-x-1 transition-transform relative" 
                         fill="none" 
                         stroke="currentColor" 
                         viewBox="0 0 24 24"
                       >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                       </svg>
                     </>
                   )}
                 </button>
+                {/* マイクロコピー */}
+                <p className="text-center text-sm text-gray-500 mt-3">
+                  <span className="inline-flex items-center gap-1">
+                    <svg className="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                    <span className="font-medium">1分で完了</span>
+                  </span>
+                  <span className="mx-2">|</span>
+                  <span>完全無料・営業電話なし</span>
+                </p>
               </div>
             </form>
           </div>

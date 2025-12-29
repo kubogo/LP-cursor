@@ -12,11 +12,11 @@
 
 import { useEffect, useState } from "react";
 
-// ベネフィットリスト - ユーザー目線で具体的に
+// ベネフィットリスト - 具体的な数字で訴求
 const benefits = [
-  { text: "今の集客の「詰まり」が分かる", icon: "🔍" },
-  { text: "優先順位がクリアになる", icon: "📋" },
-  { text: "対応時間を減らす仕組みが見える", icon: "⚡" },
+  { text: "問い合わせ対応コスト70%削減", icon: "📉" },
+  { text: "CV率1.5倍の実績", icon: "📈" },
+  { text: "24時間365日の自動対応", icon: "🤖" },
 ];
 
 // 相談テーマカード - より魅力的に
@@ -108,17 +108,17 @@ export default function Hero() {
             </div>
 
             {/* H1 見出し */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 tracking-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-6 tracking-tight">
               <span className="inline-block">
-                <span className="text-gradient">AIを使って、</span>
+                <span className="text-gradient">AI導入で</span>
               </span>
               <br />
               <span className="text-gray-900">
-                Web集客と業務を
+                問い合わせ対応コストを
                 <br className="hidden sm:block" />
                 <span className="relative">
-                  同時にラクにする
-                  <svg className="absolute -bottom-2 left-0 w-full h-3 text-blue-200" viewBox="0 0 200 12" preserveAspectRatio="none">
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-500">70%削減</span>
+                  <svg className="absolute -bottom-2 left-0 w-full h-3 text-orange-200" viewBox="0 0 200 12" preserveAspectRatio="none">
                     <path d="M0,8 Q50,0 100,8 T200,8" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/>
                   </svg>
                 </span>
@@ -126,10 +126,10 @@ export default function Hero() {
             </h1>
 
             {/* サブ見出し */}
-            <p className="text-lg sm:text-xl md:text-2xl text-gray-600 mb-10 leading-relaxed max-w-2xl mx-auto">
-              Webサイト・LP・問い合わせ自動化まで。
+            <p className="text-lg sm:text-xl md:text-2xl text-gray-700 mb-10 leading-relaxed max-w-2xl mx-auto font-medium">
+              <span className="font-bold text-gray-900">24時間365日</span>、AIがあなたの代わりに自動セールス。
               <br className="hidden sm:block" />
-              <span className="text-gray-800 font-medium">「何からやるべきか」</span>を一緒に整理します。
+              <span className="text-gray-900 font-bold">CV率1.5倍</span>を実現した仕組みを無料で相談できます。
             </p>
 
             {/* ベネフィット */}
@@ -150,19 +150,32 @@ export default function Hero() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
               <button
                 onClick={scrollToContact}
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold text-lg rounded-2xl shadow-xl shadow-blue-500/25 hover:shadow-blue-500/40 hover:scale-[1.02] transition-all duration-300"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-5 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-black text-xl rounded-2xl shadow-2xl shadow-orange-500/40 hover:shadow-orange-500/60 hover:scale-[1.03] transition-all duration-300 relative overflow-hidden"
               >
-                <span>無料相談を予約する</span>
+                {/* ボタンのシマー効果 */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                <span className="relative">今すぐ無料相談を予約</span>
                 <svg 
-                  className="w-5 h-5 group-hover:translate-x-1 transition-transform" 
+                  className="w-6 h-6 group-hover:translate-x-1 transition-transform relative" 
                   fill="none" 
                   stroke="currentColor" 
                   viewBox="0 0 24 24"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </button>
             </div>
+            {/* マイクロコピー */}
+            <p className="text-center text-sm text-gray-500 mb-4">
+              <span className="inline-flex items-center gap-1">
+                <svg className="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                <span className="font-medium">1分で完了</span>
+              </span>
+              <span className="mx-2">|</span>
+              <span>営業電話一切なし</span>
+            </p>
 
             {/* 補足テキスト */}
             <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-gray-500 mb-16">

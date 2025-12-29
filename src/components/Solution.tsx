@@ -84,15 +84,15 @@ export default function Solution() {
       <div className="container-lp relative">
         {/* 見出し */}
         <div className="text-center mb-12 md:mb-20">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 text-sm font-medium mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-blue-50 text-blue-600 text-sm font-bold mb-4">
             60分の無料相談でできること
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 leading-tight mb-4">
             無料相談で、
             <br className="sm:hidden" />
             <span className="text-gradient">一緒に整理すること</span>
           </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+          <p className="text-gray-700 text-lg font-medium max-w-2xl mx-auto">
             「何をすればいいか分からない」状態から、
             <br className="hidden sm:block" />
             明確なアクションプランがある状態へ。
@@ -126,12 +126,12 @@ export default function Solution() {
                 </div>
 
                 {/* タイトル */}
-                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                <h3 className="text-xl md:text-2xl font-black text-gray-900 mb-4">
                   {solution.title}
                 </h3>
 
                 {/* 説明 */}
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-gray-700 leading-relaxed font-medium">
                   {solution.description}
                 </p>
 

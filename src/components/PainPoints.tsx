@@ -103,10 +103,10 @@ export default function PainPoints() {
         <div className="max-w-3xl mx-auto">
           {/* 見出し */}
           <div className="text-center mb-12 md:mb-16">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-red-50 text-red-600 text-sm font-medium mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-red-50 text-red-600 text-sm font-bold mb-4">
               こんな悩み、ありませんか？
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-gray-900 leading-tight">
               一人で抱えていませんか？
               <br />
               <span className="text-red-500">その悩み</span>
@@ -132,10 +132,10 @@ export default function PainPoints() {
                   
                   {/* テキスト */}
                   <div className="flex-1 min-w-0">
-                    <p className="text-base md:text-lg font-medium text-gray-900 mb-1">
+                    <p className="text-base md:text-lg font-bold text-gray-900 mb-1">
                       {point.text}
                     </p>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-gray-600 font-medium">
                       {point.detail}
                     </p>
                   </div>
